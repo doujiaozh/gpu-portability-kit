@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from .profile import BackendProfile, evaluate_findings
+from .sarif import to_sarif
 from .scanner import ScanResult, scan_path, to_dict
 
 
@@ -49,7 +50,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         description="Scan a repository for vendor-specific GPU assumptions.",
     )
     parser.add_argument("path", nargs="?", default=".")
-    parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--format", choices=["text", "json", "sarif"], default="text")
     parser.add_argument("--output", help="Write report to file")
     parser.add_argument("--profile", help="Path to backend profile JSON")
     parser.add_argument(
@@ -66,7 +67,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         profile = BackendProfile.from_file(args.profile)
         evaluation = evaluate_findings(result, profile)
 
-    if args.format == "json":
+    if args.format == "sarif":
+        payload = json.dumps(to_sarif(result), indent=2, ensure_ascii=False)
+    elif args.format == "json":
         payload_dict = to_dict(result)
         if evaluation is not None:
             payload_dict["profile_evaluation"] = evaluation

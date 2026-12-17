@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- SARIF 2.1.0 output via `--format sarif`.
+- Rules CUDA-007 for direct tensor.to CUDA transfers.
+- Rules CUDA-008 for direct torch.device CUDA construction.
+- SARIF and rule tests.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

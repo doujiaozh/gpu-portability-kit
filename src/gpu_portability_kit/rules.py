@@ -61,4 +61,18 @@ RULES: List[Rule] = [
         message="cuDNN-specific configuration.",
         suggestion="Make optional and gate by backend.",
     ),
+    Rule(
+        id="CUDA-007",
+        pattern=re.compile(r"""\.to\s*\(\s*['"]cuda(?::\d+)?['"]"""),
+        severity="high",
+        message="Direct tensor.to CUDA device transfer.",
+        suggestion="Use a configurable device helper and allow CPU/other backends.",
+    ),
+    Rule(
+        id="CUDA-008",
+        pattern=re.compile(r"""torch\.device\s*\(\s*['"]cuda(?::\d+)?['"]"""),
+        severity="high",
+        message="Direct torch.device CUDA construction.",
+        suggestion="Read the device string from configuration and validate supported backends.",
+    ),
 ]

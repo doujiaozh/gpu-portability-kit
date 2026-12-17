@@ -11,10 +11,21 @@ GPU code often contains hard-coded assumptions such as direct device calls, vend
 ## Scope
 
 - Scan a repository for vendor-specific GPU assumptions.
-- Report findings as text or JSON.
+- Report findings as text, JSON, or SARIF 2.1.0.
 - Provide migration suggestions.
 - Evaluate findings against a backend profile.
 - Run in CI with a configurable failure threshold.
+
+## Rules
+
+- CUDA-001: direct .cuda() call
+- CUDA-002: torch.cuda usage
+- CUDA-003: hard-coded device='cuda'
+- CUDA-004: nvidia-smi invocation
+- CUDA-005: CUDA runtime API calls
+- CUDA-006: cuDNN backend configuration
+- CUDA-007: tensor.to("cuda")
+- CUDA-008: torch.device("cuda")
 
 ## Install
 
@@ -24,25 +35,17 @@ GPU code often contains hard-coded assumptions such as direct device calls, vend
 
     gpu-portability .
     gpu-portability . --format json
+    gpu-portability . --format sarif --output report.sarif
     gpu-portability . --fail-on high
-    gpu-portability . --output report.json --format json
     gpu-portability . --profile profiles/example-backend.json
-
-## Example output
-
-    Scanned 12 file(s) under .
-    Findings: 2
-    src/model.py:14:9 [high] CUDA-001 Direct device call ties tensor/model to a specific GPU backend.
-      excerpt: x = tensor.cuda()
-      suggestion: Route through a device selection helper and provide a CPU/other-backend fallback.
 
 ## Roadmap
 
 - v0.1: Static scanner + text/JSON report + CI
 - v0.2: Backend profiles and profile evaluation
-- v0.3: Recipes for common framework workflows
-- v0.4: Mini inference and teaching examples
-- v0.5: Plugin interface and CI integrations
+- v0.3: SARIF output and additional device-call rules
+- v0.4: Recipes for common framework workflows
+- v0.5: Mini inference and teaching examples
 
 ## License
 

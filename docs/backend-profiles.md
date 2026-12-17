@@ -1,29 +1,32 @@
-# Backend Profiles (v0.2 design)
+# Backend Profiles
 
-v0.1 scans for vendor-specific assumptions. v0.2 introduces backend profiles so findings can be evaluated against a target backend.
+v0.2 introduces minimal backend profile support. A profile maps rule IDs to one of:
+
+- `unsupported`: treated as blocking
+- `warning`: reported as warning
+- `supported`: allowed
 
 ## Profile shape
 
-```json
-{
-  "name": "example-backend",
-  "supports": {
-    "device_strings": ["cpu", "example"],
-    "runtime_apis": []
-  },
-  "rules": {
-    "CUDA-001": "unsupported",
-    "CUDA-002": "unsupported"
-  }
-}
-```
+    {
+      "name": "example-backend",
+      "supports": {
+        "device_strings": ["cpu", "example"],
+        "runtime_apis": []
+      },
+      "rules": {
+        "CUDA-001": "unsupported",
+        "CUDA-002": "unsupported"
+      }
+    }
 
-## Planned CLI
+## CLI
 
-```bash
-gpu-portability . --profile profiles/example-backend.json
-```
+    gpu-portability . --profile profiles/example-backend.json
+    gpu-portability . --profile profiles/example-backend.json --format json
 
-## Status
+When `--profile` is provided:
 
-Design only. No implementation in v0.1.
+- Findings are classified as blocking, warning, allowed, or unclassified.
+- JSON output includes `profile_evaluation`.
+- The command exits with code `2` if there are blocking findings.

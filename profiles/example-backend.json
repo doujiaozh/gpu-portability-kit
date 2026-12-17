@@ -1,0 +1,15 @@
+{
+  "name": "example-backend",
+  "supports": {
+    "device_strings": ["cpu", "example"],
+    "runtime_apis": []
+  },
+  "rules": {
+    "CUDA-001": "unsupported",
+    "CUDA-002": "unsupported",
+    "CUDA-003": "unsupported",
+    "CUDA-004": "warning",
+    "CUDA-005": "unsupported",
+    "CUDA-006": "warning"
+  }
+}

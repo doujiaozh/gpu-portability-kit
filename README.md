@@ -50,3 +50,13 @@ GPU code often contains hard-coded assumptions such as direct device calls, vend
 ## License
 
 Apache-2.0
+
+## Z Universe
+
+- [Z-OS](https://github.com/doujiaozh/Z-OS) — from-scratch x86_64 64-bit OS
+- [Z-Lang](https://github.com/doujiaozh/Z-Lang) — self-hosting compiler
+- [GhostGPU](https://github.com/doujiaozh/GhostGPU) — pure Verilog RTL GPU
+- [RISC-V-Emu](https://github.com/doujiaozh/RISC-V-Emu) — RV32 interpreter + JIT emulator
+- [gpu-portability-kit](https://github.com/doujiaozh/gpu-portability-kit) — GPU portability scanner with SARIF
+- [win-disk-reclaim](https://github.com/doujiaozh/win-disk-reclaim) — whitelist disk scanner
+
